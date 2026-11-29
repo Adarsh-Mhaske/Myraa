@@ -48,6 +48,3 @@ github-upload/
    ```
 3. In the MYRAA window, add your Gemini API key in **Settings**, enable **SHARE SCREEN**, and give a voice command.
 
-## Notes for GitHub Upload
-
-- Compiled binaries (`MYRAA.exe`, `*.dll`, `myraa-agent.exe`), `node_modules/`, `secrets.json`, and runtime logs are excluded via `.gitignore` to keep the repository lightweight and safe.
