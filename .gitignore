@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+
+# Binaries & Electron packaged artifacts (exceed GitHub 100MB limit)
+*.exe
+*.dll
+*.pak
+*.dat
+*.bin
+*.pyd
+resources/
+agent/
+locales/
+
+# Secrets, user data, and logs
+secrets.json
+settings.json
+memories.json
+.env
+logs/
+*.log
+
+# OS & build artifacts
+.DS_Store
+Thumbs.db
+*.map

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MYRAA</title>
+    <script>
+      (function() {
+        if (typeof navigator !== 'undefined' && navigator.mediaDevices) {
+          var origGetDisplayMedia = navigator.mediaDevices.getDisplayMedia ? navigator.mediaDevices.getDisplayMedia.bind(navigator.mediaDevices) : null;
+          navigator.mediaDevices.getDisplayMedia = async function(constraints) {
+            try {
+              if (origGetDisplayMedia) {
+                try {
+                  return await origGetDisplayMedia(constraints);
+                } catch (origErr) {
+                  console.warn('[MYRAA] Native getDisplayMedia rejected, switching to desktopCapturer:', origErr);
+                }
+              }
+              if (window.myraa && typeof window.myraa.getScreenSources === 'function') {
+                var sources = await window.myraa.getScreenSources();
+                if (!sources || sources.length === 0) {
+                  throw new Error('No screen or display detected');
+                }
+                var screen = sources.find(function(s) { return s.id && s.id.indexOf('screen') === 0; }) || sources[0];
+                return await navigator.mediaDevices.getUserMedia({
+                  audio: false,
+                  video: {
+                    mandatory: {
+                      chromeMediaSource: 'desktop',
+                      chromeMediaSourceId: screen.id,
+                      maxWidth: 1920,
+                      maxHeight: 1080
+                    }
+                  }
+                });
+              }
+              throw new Error('Screen capture bridge not available');
+            } catch (err) {
+              console.error('[MYRAA Screen Capture]:', err);
+              throw err;
+            }
+          };
+        }
+      })();
+    </script>
+    <script type="module" crossorigin src="/assets/index-BQZJz5n6.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-B1dZnIKy.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  
+    <script>
+      // Auto-start Screen Sharing as soon as session is active
+      (function() {
+        setInterval(function() {
+          try {
+            var btn = document.querySelector('button[title*="Share Screen"]');
+            if (btn && btn.textContent && btn.textContent.indexOf('SHARE SCREEN') !== -1) {
+              console.log('[AutoScreen] Automatically activating screen share...');
+              btn.click();
+            }
+          } catch(e) {}
+        }, 1500);
+      })();
+    </script>
+  </body>
+</html>
