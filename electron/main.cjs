@@ -187,6 +187,7 @@ function createMainWindow() {
     backgroundColor: '#0a0a0f',
     autoHideMenuBar: true,
     title: 'MYRAA',
+    icon: path.join(APP_ROOT, 'assets', 'icon.ico'),
     webPreferences: {
       preload: path.join(__dirname, 'preload.cjs'),
       contextIsolation: true,
